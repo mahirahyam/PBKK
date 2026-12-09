@@ -255,3 +255,4 @@ Password seluruh akun demo: `Demo12345!`
 Akun dan password tersebut hanya digunakan untuk pengujian lokal.
 
 ## 9. Dokumentasi Tampilan
+![photo1](tiket-in/photo_2026-12-09_21-17-11.jpg)
