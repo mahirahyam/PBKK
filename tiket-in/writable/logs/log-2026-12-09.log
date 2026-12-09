@@ -1,0 +1,118 @@
+CRITICAL - 2026-12-09 18:45:04 --> ErrorException: Class CodeIgniter\Session\Handlers\BaseHandler implementing SessionHandlerInterface is missing the create_sid() method which will be required in PHP 9.0
+[Method: GET, Route: /]
+in SYSTEMPATH\Session\Handlers\BaseHandler.php on line 24.
+ 1 SYSTEMPATH\Session\Handlers\BaseHandler.php(24): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('D:\\Punya Kesirin 2.0\\Perkodingan\\Semester 5\\PBKK\\TIKETIN\\tiket-in\\vendor\\codeigniter4\\framework\\system\\Session\\Handlers\\BaseHandler.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Session\Handlers\FileHandler.php(23): Composer\Autoload\ClassLoader->loadClass()
+ 5 VENDORPATH\composer\ClassLoader.php(576): include('D:\\Punya Kesirin 2.0\\Perkodingan\\Semester 5\\PBKK\\TIKETIN\\tiket-in\\vendor\\codeigniter4\\framework\\system\\Session\\Handlers\\FileHandler.php')
+ 6 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 7 [internal function]: Composer\Autoload\ClassLoader->loadClass()
+ 8 SYSTEMPATH\Config\Services.php(694): class_exists()
+ 9 SYSTEMPATH\Config\BaseService.php(325): CodeIgniter\Config\Services::session()
+10 SYSTEMPATH\Config\BaseService.php(264): CodeIgniter\Config\BaseService::__callStatic()
+11 SYSTEMPATH\Config\Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+12 SYSTEMPATH\Config\BaseService.php(334): CodeIgniter\Config\Services::session()
+13 SYSTEMPATH\Config\BaseService.php(203): CodeIgniter\Config\BaseService::__callStatic()
+14 SYSTEMPATH\Common.php(1095): CodeIgniter\Config\BaseService::get()
+15 SYSTEMPATH\Security\Security.php(224): service()
+16 SYSTEMPATH\Security\Security.php(205): CodeIgniter\Security\Security->configureSession()
+17 SYSTEMPATH\Config\Services.php(657): CodeIgniter\Security\Security->__construct()
+18 SYSTEMPATH\Config\BaseService.php(325): CodeIgniter\Config\Services::security()
+19 SYSTEMPATH\Config\BaseService.php(264): CodeIgniter\Config\BaseService::__callStatic()
+20 SYSTEMPATH\Config\Services.php(652): CodeIgniter\Config\BaseService::getSharedInstance()
+21 SYSTEMPATH\Config\BaseService.php(334): CodeIgniter\Config\Services::security()
+22 SYSTEMPATH\Config\BaseService.php(203): CodeIgniter\Config\BaseService::__callStatic()
+23 SYSTEMPATH\Common.php(1095): CodeIgniter\Config\BaseService::get()
+24 SYSTEMPATH\Filters\CSRF.php(48): service()
+25 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\CSRF->before()
+26 SYSTEMPATH\Filters\Filters.php(219): CodeIgniter\Filters\Filters->runBefore()
+27 SYSTEMPATH\CodeIgniter.php(486): CodeIgniter\Filters\Filters->run()
+28 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest()
+29 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+30 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+31 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+32 SYSTEMPATH\rewrite.php(44): require_once('D:\\Punya Kesirin 2.0\\Perkodingan\\Semester 5\\PBKK\\TIKETIN\\tiket-in\\public\\index.php')
+CRITICAL - 2026-12-09 18:45:15 --> ErrorException: Class CodeIgniter\Session\Handlers\BaseHandler implementing SessionHandlerInterface is missing the create_sid() method which will be required in PHP 9.0
+[Method: GET, Route: /]
+in SYSTEMPATH\Session\Handlers\BaseHandler.php on line 24.
+ 1 SYSTEMPATH\Session\Handlers\BaseHandler.php(24): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('D:\\Punya Kesirin 2.0\\Perkodingan\\Semester 5\\PBKK\\TIKETIN\\tiket-in\\vendor\\codeigniter4\\framework\\system\\Session\\Handlers\\BaseHandler.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Session\Handlers\FileHandler.php(23): Composer\Autoload\ClassLoader->loadClass()
+ 5 VENDORPATH\composer\ClassLoader.php(576): include('D:\\Punya Kesirin 2.0\\Perkodingan\\Semester 5\\PBKK\\TIKETIN\\tiket-in\\vendor\\codeigniter4\\framework\\system\\Session\\Handlers\\FileHandler.php')
+ 6 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 7 [internal function]: Composer\Autoload\ClassLoader->loadClass()
+ 8 SYSTEMPATH\Config\Services.php(694): class_exists()
+ 9 SYSTEMPATH\Config\BaseService.php(325): CodeIgniter\Config\Services::session()
+10 SYSTEMPATH\Config\BaseService.php(264): CodeIgniter\Config\BaseService::__callStatic()
+11 SYSTEMPATH\Config\Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+12 SYSTEMPATH\Config\BaseService.php(334): CodeIgniter\Config\Services::session()
+13 SYSTEMPATH\Config\BaseService.php(203): CodeIgniter\Config\BaseService::__callStatic()
+14 SYSTEMPATH\Common.php(1095): CodeIgniter\Config\BaseService::get()
+15 SYSTEMPATH\Security\Security.php(224): service()
+16 SYSTEMPATH\Security\Security.php(205): CodeIgniter\Security\Security->configureSession()
+17 SYSTEMPATH\Config\Services.php(657): CodeIgniter\Security\Security->__construct()
+18 SYSTEMPATH\Config\BaseService.php(325): CodeIgniter\Config\Services::security()
+19 SYSTEMPATH\Config\BaseService.php(264): CodeIgniter\Config\BaseService::__callStatic()
+20 SYSTEMPATH\Config\Services.php(652): CodeIgniter\Config\BaseService::getSharedInstance()
+21 SYSTEMPATH\Config\BaseService.php(334): CodeIgniter\Config\Services::security()
+22 SYSTEMPATH\Config\BaseService.php(203): CodeIgniter\Config\BaseService::__callStatic()
+23 SYSTEMPATH\Common.php(1095): CodeIgniter\Config\BaseService::get()
+24 SYSTEMPATH\Filters\CSRF.php(48): service()
+25 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\CSRF->before()
+26 SYSTEMPATH\Filters\Filters.php(219): CodeIgniter\Filters\Filters->runBefore()
+27 SYSTEMPATH\CodeIgniter.php(486): CodeIgniter\Filters\Filters->run()
+28 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest()
+29 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+30 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+31 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+32 SYSTEMPATH\rewrite.php(44): require_once('D:\\Punya Kesirin 2.0\\Perkodingan\\Semester 5\\PBKK\\TIKETIN\\tiket-in\\public\\index.php')
+DEBUG - 2026-12-09 11:59:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:00:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:06:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:06:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:07:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-09 12:07:30 --> CSRF token verified.
+DEBUG - 2026-12-09 12:07:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:07:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:08:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-09 12:08:03 --> CSRF token verified.
+DEBUG - 2026-12-09 12:08:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:08:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:08:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-09 12:08:24 --> CSRF token verified.
+DEBUG - 2026-12-09 12:08:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:08:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:08:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-09 12:08:43 --> CSRF token verified.
+DEBUG - 2026-12-09 12:08:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:08:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:09:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-09 12:09:02 --> CSRF token verified.
+DEBUG - 2026-12-09 12:09:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:09:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:09:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-09 12:09:35 --> CSRF token verified.
+DEBUG - 2026-12-09 12:09:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:09:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:09:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-09 12:09:49 --> CSRF token verified.
+DEBUG - 2026-12-09 12:09:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:09:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:09:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:09:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:09:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-09 12:09:58 --> CSRF token verified.
+DEBUG - 2026-12-09 12:09:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:10:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:10:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-09 12:10:18 --> CSRF token verified.
+DEBUG - 2026-12-09 12:10:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:10:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-09 12:10:22 --> CSRF token verified.
+DEBUG - 2026-12-09 12:10:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:10:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:11:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:11:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-09 12:11:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
