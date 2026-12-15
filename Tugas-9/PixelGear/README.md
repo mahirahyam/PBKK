@@ -10,9 +10,22 @@ Aplikasi latihan PBKK pertemuan 9 menggunakan CodeIgniter 4, MVC, Bootstrap dan 
 5. Login admin: `admin@example.com` / `Admin123!` (khusus lokal).
 
 ## Pengujian
-Uji login, tambah, ubah, hapus data, upload foto, serta penolakan akses admin untuk akun customer. Untuk PixelGear uji keranjang, checkout dan status pesanan.
+
+Pengujian dilakukan pada 15 Desember 2026 di Chromium menggunakan Playwright. Data awal berasal dari berkas SQL proyek yang diimpor ke database MariaDB terpisah. Aset tampilan dari CDN dimuat dari salinan lokal saat pengujian.
+
+Registrasi dan login akun pelanggan berhasil. Saat pelanggan membuka `/manage/products`, server mengembalikan HTTP 403. Admin berhasil membuka halaman yang sama.
+
+Dua Mechanical Keyboard seharga Rp450.000 per unit menghasilkan pesanan COD **Rp900.000**. Stok berkurang dari 10 menjadi 8. Admin mengubah status dari Pending ke Diproses lalu Selesai. Pada checkout kedua, satu Gaming Mouse senilai Rp220.000 dibayar melalui simulasi transfer dan stok turun dari 15 menjadi 14.
+
+| Dua keyboard di keranjang | Pesanan COD dan stok setelah checkout |
+| --- | --- |
+| ![Dua keyboard di keranjang](docs/pengujian/keranjang.png) | ![Pesanan COD dan stok setelah checkout](docs/pengujian/checkout.png) |
+
+| Admin memproses pesanan | Pesanan selesai |
+| --- | --- |
+| ![Admin memproses pesanan](docs/pengujian/diproses.png) | ![Pesanan selesai](docs/pengujian/selesai.png) |
+
+![Pesanan kedua dengan metode Transfer](docs/pengujian/transfer.png)
 
 ## Entitas
 - products: name, price, stock, description
-
-Hasil pengujian dan screenshot perlu ditambahkan setelah menjalankan aplikasi.

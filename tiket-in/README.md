@@ -254,5 +254,49 @@ Password seluruh akun demo: `Demo12345!`
 
 Akun dan password tersebut hanya digunakan untuk pengujian lokal.
 
-## 9. Dokumentasi Tampilan
-![tiket-in/photo_2026-12-09_21-17-11.jpg](https://github.com/mahirahyam/PBKK/blob/main/tiket-in/photo_2026-12-09_21-17-11.jpg)
+## 9. Hasil pengujian
+
+Pengujian dilakukan pada 15 Desember 2026 di Chromium menggunakan Playwright. Data awal berasal dari berkas SQL proyek yang diimpor ke database MariaDB terpisah. Bootstrap dan pustaka QR dimuat dari salinan lokal. Pembayaran memakai mode simulasi.
+
+| Skenario | Hasil yang diamati |
+| --- | --- |
+| Pencarian acara | Pencarian Tech Future Summit menampilkan acara di Surabaya. |
+| Pemesanan | Customer memesan satu tiket Regular. Harga Rp50.000 ditambah biaya admin Rp5.000 menghasilkan total Rp55.000 dengan status `pending`. |
+| Pembayaran | Status berubah menjadi `paid` dan satu e-ticket dengan kode QR diterbitkan. Kuota terjual bertambah menjadi 1 dan reservasi kembali ke 0. |
+| Check-in pertama | Petugas memasukkan token secara manual. Status tiket berubah dari `valid` menjadi `used`. |
+| Check-in kedua | Token yang sama ditolak. Tabel `check_ins` tetap berisi satu baris. |
+| Hak akses | Customer menerima HTTP 404 saat membuka `/admin/reports` dan `/checkin`. Organizer dapat membuka pengelolaan acara dan admin dapat melihat laporan. |
+
+Pengujian mencakup pembuatan QR dan validasi token. Pemindaian langsung menggunakan kamera belum diuji. Kode pada gambar berasal dari tiket uji yang sudah digunakan.
+
+### 9.1 Katalog dan detail acara
+
+| Katalog acara | Hasil pencarian Tech Future Summit |
+| --- | --- |
+| ![Katalog acara](docs/pengujian/katalog.png) | ![Hasil pencarian Tech Future Summit](docs/pengujian/pencarian.png) |
+
+![Tiket dan kuota Tech Future Summit](docs/pengujian/detail.png)
+
+### 9.2 Pemesanan dan pembayaran
+
+| Menunggu pembayaran | Pembayaran simulasi berhasil |
+| --- | --- |
+| ![Menunggu pembayaran](docs/pengujian/pemesanan.png) | ![Pembayaran simulasi berhasil](docs/pengujian/pembayaran.png) |
+
+![E-ticket Regular sebelum check-in](docs/pengujian/tiket.png)
+
+### 9.3 Validasi oleh petugas
+
+| Check-in pertama berhasil | Penggunaan ulang token ditolak |
+| --- | --- |
+| ![Check-in pertama berhasil](docs/pengujian/checkin.png) | ![Penggunaan ulang token ditolak](docs/pengujian/duplikat.png) |
+
+### 9.4 Organizer dan admin
+
+| Pengelolaan acara | Laporan pembayaran Rp55.000 |
+| --- | --- |
+| ![Pengelolaan acara](docs/pengujian/organizer.png) | ![Laporan pembayaran Rp55.000](docs/pengujian/laporan.png) |
+
+## 10. Dokumentasi sebelumnya
+
+![Dokumentasi awal TIKETIN](photo_2026-12-09_21-17-11.jpg)

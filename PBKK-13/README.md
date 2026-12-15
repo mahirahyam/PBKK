@@ -58,6 +58,23 @@ Sintaks tersebut melakukan escaping HTML secara otomatis. Untuk tampilan, saya m
 
 ## Pengujian dan dokumentasi
 
+Pengujian dilakukan pada 15 Desember 2026 di Chromium menggunakan Playwright. Parameter nama diuji melalui URL dan teks sapaan pada halaman diperiksa setelah setiap permintaan.
+
+| URL | HTTP | Hasil |
+| --- | --- | --- |
+| `/` | 200 | Halaman menampilkan **Halo, Bro!** |
+| `/halo` | 200 | Nama bawaan Bro tetap digunakan. |
+| `/halo/Player` | 200 | Sapaan berubah menjadi **Halo, Player!** |
+| `/halo/Mahirah%20Yasmin` | 200 | Spasi pada nama tampil dengan benar di layar 390 × 844 piksel. |
+| `/halo/a/b` | 404 | Route menolak segmen tambahan. |
+
+| Sapaan bawaan | Sapaan dengan parameter Player |
+| --- | --- |
+| ![Sapaan bawaan](docs/pengujian/beranda.png) | ![Sapaan dengan parameter Player](docs/pengujian/player.png) |
+
+**Tampilan ponsel**
+
+<img src="docs/pengujian/ponsel.png" alt="Sapaan Halo, Mahirah Yasmin! di layar ponsel" width="290">
 
 ## Kesimpulan
 

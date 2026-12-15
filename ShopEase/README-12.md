@@ -42,9 +42,37 @@ Saat tombol Edit dipilih, controller mengambil data lama dengan `find($id)`. For
 
 Penghapusan dilakukan melalui form POST setelah pengguna menyetujui konfirmasi. Controller memeriksa keberadaan ID sebelum memanggil `$model->delete($id)`. Form perubahan data menggunakan token CSRF.
 
-## Dokumentasi tampilan
+## Pengujian dan dokumentasi
 
-Halaman yang perlu didokumentasikan adalah daftar produk (`/manage/products`), form tambah produk, form edit produk, serta daftar karyawan (`/manage/employees`). Screenshot dapat ditambahkan setelah program dijalankan.
+Pengujian dilakukan pada 15 Desember 2026 di Chromium menggunakan Playwright. Data awal berasal dari berkas SQL proyek yang diimpor ke database MariaDB terpisah.
+
+| Skenario | Hasil pengujian |
+| --- | --- |
+| Produk | Nova 75 ditambahkan dengan harga Rp675.000 dan stok 14. Setelah diedit, nama Nova 75 Pro tersimpan di database. Penghapusan mengembalikan jumlah produk menjadi enam. |
+| Karyawan | Rani Putri ditambahkan sebagai Staf Gudang. Nama berhasil diubah menjadi Rani Puspita, lalu data dihapus. Jumlah karyawan kembali menjadi dua. |
+| Validasi | Server menolak harga negatif dan email tanpa format yang benar. Jumlah baris tidak berubah pada kedua percobaan. |
+
+### Pengelolaan produk
+
+| Form tambah produk | Perubahan nama produk |
+| --- | --- |
+| ![Form tambah produk](docs/pengujian/tambah-produk.png) | ![Perubahan nama produk](docs/pengujian/edit-produk.png) |
+
+![Nova 75 Pro pada daftar produk sebelum dihapus](docs/pengujian/produk.png)
+
+### Pengelolaan karyawan
+
+| Form tambah karyawan | Perubahan nama karyawan |
+| --- | --- |
+| ![Form tambah karyawan](docs/pengujian/tambah-karyawan.png) | ![Perubahan nama karyawan](docs/pengujian/edit-karyawan.png) |
+
+![Rani Puspita pada daftar karyawan sebelum dihapus](docs/pengujian/karyawan.png)
+
+### Validasi harga
+
+Validasi bawaan browser dinonaktifkan pada percobaan ini agar nilai negatif sampai ke server. Aplikasi mengembalikan formulir dengan pesan kesalahan.
+
+![Pesan validasi saat harga diisi minus satu](docs/pengujian/validasi.png)
 
 ## Kesimpulan
 

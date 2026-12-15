@@ -61,25 +61,29 @@ Tampilan dibuat dengan kombinasi warna hijau dan krem. Pada halaman katalog, dat
 
 Halaman beranda merupakan landing page ShopEase. Di bagian atas terdapat navigasi, judul utama, deskripsi singkat mengenai toko, dan tombol untuk membuka katalog. Di bawahnya terdapat tiga produk pilihan yang diambil dari model.
 
-<!-- Tambahkan screenshot halaman beranda di sini. -->
+![Beranda ShopEase dengan tiga produk pilihan](docs/pengujian/beranda.png)
 
 ### Halaman katalog
 
 Pada halaman katalog, seluruh produk ditampilkan dan dapat difilter berdasarkan kategori keyboard, mouse, audio, atau aksesori meja. Ketika salah satu kategori dipilih, controller akan mengambil data yang sesuai dari model.
 
-<!-- Tambahkan screenshot katalog dan filter kategori di sini. -->
+| Katalog lengkap | Dua produk kategori keyboard |
+| --- | --- |
+| ![Katalog lengkap](docs/pengujian/katalog.png) | ![Dua produk kategori keyboard](docs/pengujian/keyboard.png) |
 
 ### Halaman detail produk
 
 Halaman detail menampilkan informasi lebih lengkap mengenai produk yang dipilih, seperti nama, harga, dan deskripsi. Terdapat juga tombol informasi pemesanan yang mengarah ke halaman kontak.
 
-<!-- Tambahkan screenshot detail produk di sini. -->
+![Orbit 65 Mechanical Keyboard dengan stok 12 unit](docs/pengujian/detail.png)
 
 ### Halaman tentang dan kontak
 
 Halaman tentang berisi penjelasan singkat mengenai ShopEase. Halaman kontak berisi informasi kontak dan jam layanan simulasi. Aplikasi ini belum menyediakan transaksi atau pemesanan secara langsung karena fokus tugas masih pada MVC dan routing.
 
-<!-- Tambahkan screenshot halaman tentang dan kontak di sini. -->
+| Tentang ShopEase | Kontak toko |
+| --- | --- |
+| ![Tentang ShopEase](docs/pengujian/tentang.png) | ![Kontak toko](docs/pengujian/kontak.png) |
 
 ## Cara menjalankan program
 
@@ -97,9 +101,9 @@ Script `setup.ps1` akan menginstal CodeIgniter 4 melalui Composer dan menyalin s
 
 ## Pengujian
 
-Pengujian berikut digunakan untuk memeriksa apakah routing dan perpindahan halaman berjalan sesuai dengan fungsi masing-masing.
+Pengujian dilakukan pada 15 Desember 2026 di Chromium menggunakan Playwright. Versi yang dijalankan adalah aplikasi gabungan tugas 10–12 dengan data awal dari MySQL.
 
-| URL yang diuji | Hasil yang diharapkan |
+| URL yang diuji | Hasil yang diamati |
 | --- | --- |
 | `/` | Landing page dan tiga produk pilihan ditampilkan. |
 | `/products` | Seluruh enam produk ditampilkan. |
@@ -109,7 +113,9 @@ Pengujian berikut digunakan untuk memeriksa apakah routing dan perpindahan halam
 | `/about` | Informasi tentang toko ditampilkan. |
 | `/contact` | Informasi kontak simulasi ditampilkan. |
 
-Tabel tersebut merupakan skenario pengujian. Hasil pengujian melalui browser dan screenshot dapat ditambahkan setelah aplikasi dijalankan.
+Semua tujuh URL memberikan respons sesuai skenario. Enam halaman memberikan HTTP 200 dan ID yang tidak terdaftar memberikan HTTP 404.
+
+![Respons 404 saat membuka produk 999](docs/pengujian/tidak-ditemukan.png)
 
 ## Kesimpulan
 

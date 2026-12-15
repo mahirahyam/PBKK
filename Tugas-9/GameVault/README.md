@@ -10,9 +10,20 @@ Aplikasi latihan PBKK pertemuan 9 menggunakan CodeIgniter 4, MVC, Bootstrap dan 
 5. Login admin: `admin@example.com` / `Admin123!` (khusus lokal).
 
 ## Pengujian
-Uji login, tambah, ubah, hapus data, upload foto, serta penolakan akses admin untuk akun customer. Untuk PixelGear uji keranjang, checkout dan status pesanan.
+
+Pengujian dilakukan pada 15 Desember 2026 di Chromium menggunakan Playwright. Data awal berasal dari berkas SQL proyek yang diimpor ke database MariaDB terpisah. Aset tampilan dari CDN dimuat dari salinan lokal saat pengujian.
+
+Registrasi dan login akun pelanggan berhasil. Saat pelanggan membuka `/manage/games`, server mengembalikan HTTP 403. Admin berhasil membuka halaman yang sama.
+
+Admin menambahkan **Project Player** dengan gambar PNG. Gambar tampil di daftar game dan tetap terlihat setelah status berubah dari `Playing` menjadi `Completed`. Setelah data dihapus, jumlah game kembali dari tiga menjadi dua.
+
+| Dashboard admin | Dua game tersisa setelah penghapusan |
+| --- | --- |
+| ![Dashboard admin](docs/pengujian/dashboard.png) | ![Dua game tersisa setelah penghapusan](docs/pengujian/hapus.png) |
+
+| Game baru dan gambar unggahan | Status berubah menjadi Completed |
+| --- | --- |
+| ![Game baru dan gambar unggahan](docs/pengujian/tambah.png) | ![Status berubah menjadi Completed](docs/pengujian/ubah.png) |
 
 ## Entitas
 - games: title, genre, platform, status
-
-Hasil pengujian dan screenshot perlu ditambahkan setelah menjalankan aplikasi.

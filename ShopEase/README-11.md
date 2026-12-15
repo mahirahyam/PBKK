@@ -94,19 +94,21 @@ File `app/Views/shop.php` menerima data dari Controller. Karena struktur hasil q
 
 Menampilkan informasi toko dan tiga produk awal dari database.
 
-<!-- Tambahkan screenshot landing page di sini setelah pengujian. -->
+![Beranda ShopEase dengan tiga produk pilihan](docs/pengujian/beranda.png)
 
 ### Katalog produk
 
 Menampilkan enam produk awal. Filter kategori menggunakan kondisi query pada Model, sehingga hanya produk dari kategori yang dipilih yang dikirim ke View.
 
-<!-- Tambahkan screenshot katalog dan filter di sini. -->
+| Katalog lengkap | Dua produk kategori keyboard |
+| --- | --- |
+| ![Katalog lengkap](docs/pengujian/katalog.png) | ![Dua produk kategori keyboard](docs/pengujian/keyboard.png) |
 
 ### Detail produk
 
 Menampilkan nama, kategori, harga, deskripsi, dan stok berdasarkan ID produk pada URL.
 
-<!-- Tambahkan screenshot detail produk di sini. -->
+![Orbit 65 Mechanical Keyboard dengan stok 12 unit](docs/pengujian/detail.png)
 
 ## Cara menjalankan program
 
@@ -124,6 +126,10 @@ php spark serve
 
 4. Akses `http://localhost:8080`. Jika koneksi gagal, periksa `runtime/.env` dan pastikan nama database serta port sudah benar. Apabila runtime sudah ada, script setup tidak menimpa `.env` lama; sesuaikan konfigurasi secara manual menggunakan `env.example`.
 
+## Hasil pengujian model
+
+Pengujian dilakukan pada 15 Desember 2026 di Chromium menggunakan Playwright. Data awal berasal dari berkas SQL proyek yang diimpor ke database MariaDB terpisah. Beranda menampilkan tiga produk dan katalog menampilkan enam produk. Hasil filter keyboard berjumlah dua, sesuai jumlah baris kategori keyboard di tabel `products`. Pada halaman detail ID 1, nama Orbit 65 Mechanical Keyboard dan stok 12 unit juga sesuai dengan database.
+
 ## Kesimpulan
 
-Perubahan utama pada tugas ini ada pada bagian pengelolaan data. Jika sebelumnya penambahan produk harus dilakukan dengan mengedit array di dalam kode, sekarang data bisa dikelola melalui database. Controller cukup memanggil fungsi pada Model dan meneruskan hasilnya ke View. Aplikasi ini belum memiliki halaman untuk menambah, mengedit, atau menghapus produk karena pengerjaan difokuskan pada pengambilan data dari database.
+Perubahan utama pada tugas ini ada pada bagian pengelolaan data. Jika sebelumnya penambahan produk harus dilakukan dengan mengedit array di dalam kode, sekarang data bisa dikelola melalui database. Controller cukup memanggil fungsi pada Model dan meneruskan hasilnya ke View. Pada tahap tugas 11, aplikasi belum memiliki halaman untuk menambah, mengedit, atau menghapus produk karena pengerjaan difokuskan pada pengambilan data dari database.

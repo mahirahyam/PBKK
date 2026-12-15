@@ -81,9 +81,33 @@ Akun admin untuk pengujian lokal:
 
 ## Pengujian dan dokumentasi
 
-Pengujian yang perlu dilakukan meliputi login, registrasi, penambahan dan perubahan data, penghapusan data, upload gambar, serta pembatasan akses admin. Pada SkillForge, pengujian juga mencakup pencatatan data kursus dan nilai. Pada PixelGear, pengujian mencakup proses checkout, perubahan stok, dan status pesanan.
+Pengujian dilakukan pada 15 Desember 2026 di Chromium menggunakan Playwright. Data awal berasal dari berkas SQL proyek yang diimpor ke database MariaDB terpisah. Aset tampilan dari CDN dimuat dari salinan lokal saat pengujian.
 
-<!-- Tambahkan screenshot hasil pengujian GameVault, SkillForge, dan PixelGear di bagian ini. -->
+Pada ketiga aplikasi, akun pelanggan berhasil didaftarkan dan digunakan untuk login. Pelanggan menerima HTTP 403 saat membuka halaman pengelolaan, sedangkan admin dapat mengaksesnya.
+
+### GameVault
+
+Admin menambahkan **Project Player** dengan gambar PNG. Gambar tampil di daftar game dan tetap terlihat setelah status berubah dari `Playing` menjadi `Completed`. Setelah data dihapus, jumlah game kembali dari tiga menjadi dua.
+
+![GameVault setelah pengujian](GameVault/docs/pengujian/ubah.png)
+
+[Urutan pengujian dan gambar lengkap GameVault](GameVault/README.md#pengujian)
+
+### SkillForge
+
+Admin menyimpan Nara Putri sebagai peserta dan Dimas Pratama sebagai mentor. Kelas **Dasar Game Design** memiliki 3 kredit. Nilai peserta berubah dari B menjadi A. Setelah pendaftaran dihapus, tabel `enrollments` kembali kosong.
+
+![SkillForge setelah pengujian](SkillForge/docs/pengujian/nilai.png)
+
+[Urutan pengujian dan gambar lengkap SkillForge](SkillForge/README.md#pengujian)
+
+### PixelGear
+
+Dua Mechanical Keyboard seharga Rp450.000 per unit menghasilkan pesanan COD **Rp900.000**. Stok berkurang dari 10 menjadi 8. Admin mengubah status dari Pending ke Diproses lalu Selesai. Pada checkout kedua, satu Gaming Mouse senilai Rp220.000 dibayar melalui simulasi transfer dan stok turun dari 15 menjadi 14.
+
+![PixelGear setelah pengujian](PixelGear/docs/pengujian/checkout.png)
+
+[Urutan pengujian dan gambar lengkap PixelGear](PixelGear/README.md#pengujian)
 
 ## Kesimpulan
 
