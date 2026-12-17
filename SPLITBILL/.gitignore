@@ -78,7 +78,8 @@ php_errors.log
 /build/
 
 # phpDocumentor
-/api/
+/api/*
+!/api/index.php
 
 #-------------------------
 # Composer
@@ -115,3 +116,9 @@ vendor/
 
 
 writable/*.sql
+
+.env.*
+.vercel/
+
+.vercel
+.env*

@@ -1,3 +1,4 @@
+import {inflateSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 const origin = process.env.SPLITBILL_TEST_URL || 'http://localhost:8096/'
 const run = Date.now()
@@ -10,7 +11,7 @@ function client(name) {
       const [k,v]=cookie.split(';')[0].split('=')
       jar[k]=v
     }
-    const html = await res.text()
+    const html = page.startsWith('pdf') ? Buffer.from(await res.arrayBuffer()).toString('latin1') : await res.text()
     assert.ok(res.status<400 && (data?res.status===303||res.status===302:html.length>100),name+' '+page+' '+res.status+' '+html.slice(0,100))
     return html
   }
@@ -30,12 +31,37 @@ await b('save',{action:'add',email})
 assert.doesNotMatch(await a('?page=grup'),/Tamu/)
 await a('save',{action:'add',email})
 assert.match(await a('?page=grup'),/Tamu/)
+const categories='?page=kategori'
+const createCat={action:'categoryCreate',name:'Rekreasi',icon:'Tag',color:'#123456'}
+await b('save',createCat)
+assert.doesNotMatch(await a(categories),/Rekreasi/)
+await a('save',createCat)
+const listing=await a(categories+'&q=Rekreasi')
+assert.match(listing,/Rekreasi/)
+assert.doesNotMatch(listing,/Utilitas/)
+const catId=listing.match(/data-category="([0-9]+)"/)[1]
+await a('save',{...createCat,name:'  rekreasi '})
+assert.match(await a(categories),/sudah digunakan/)
+const updateCat={...createCat,action:'categoryUpdate',id:catId,name:'Wisata'}
+await b('save',updateCat)
+assert.doesNotMatch(await a(categories),/Wisata/)
+await a('save',updateCat)
+assert.match(await a(categories),/Wisata/)
+await b('save',{action:'categoryDelete',id:catId})
+assert.match(await a(categories),/Wisata/)
+await a('save',{action:'categoryDelete',id:catId})
+assert.doesNotMatch(await a(categories),/Wisata/)
 const form=await a('?page=expenses')
 const [first,second]=[...form.matchAll(/name="participants\[\]" value="(\d+)"/g)].map(x=>x[1])
 assert.ok(second)
 const expense={action:'edit',module:'expenses',title:'Listrik',category:'Utilitas',amount:100001,date:'2026-12-14',member:first}
 await a('save',{...expense,'participants[]':[first,second]})
 assert.match(await a(),/100\.001/)
+const usedId=(await a(categories+'&q=Utilitas')).match(/data-category="([0-9]+)"/)[1]
+await a('save',{action:'categoryDelete',id:usedId})
+assert.match(await a(categories),/masih dipakai/)
+await b('save',{...expense,category:'Kategori liar','participants[]':second})
+assert.doesNotMatch(await a(categories),/Kategori liar/)
 const bills=await b('?page=bills')
 const id=bills.match(/value="submit".*?name="id" value="(\d+)"/)[1]
 await b('save',{action:'submit',id})
@@ -55,7 +81,13 @@ assert.match(await b('?page=laporan'),/50\.000/)
 assert.match(await a('?page=laporan'),/100\.001/)
 for (const c of [a,b]){
 
-  assert.match(await c('pdf'),/^%PDF/)
+  const file = await c('pdf?category=Utilitas')
+  assert.match(file,/^%PDF/)
+  const content = [...file.matchAll(/stream\r?\n([\s\S]*?)endstream/g)]
+    .map(m=>inflateSync(Buffer.from(m[1],'latin1')).toString('latin1')).join(' ')
+  assert.match(content,/Listrik/)
+  assert.match(content,c===a?/Total Rp100\.001/:/Total Rp50\.000/)
+  assert.equal(content.includes('Rekap anggota'),c===a)
 }
 assert.doesNotMatch(await b('?page=bills'),/Bayar tagihan ini/)
 const original = await a('?page=expenses')
@@ -65,6 +97,8 @@ assert.doesNotMatch(await a('?page=expenses&category=Air'),/100\.001/)
 await a('save',{...expense,title:'Air','participants[]':[first]})
 const editId=(await a('?page=expenses')).match(/edit=(\d+)/)[1]
 await b('save',{action:'create',name:'Other'})
+await b('save',{...updateCat,id:usedId})
+assert.match(await a(categories),/Utilitas/)
 await b('save',{action:'delete',module:'expenses',id:editId})
 assert.doesNotMatch(await b('?page=expenses'),/100\.001/)
 assert.match(await a('?page=expenses'),/200\.002/)

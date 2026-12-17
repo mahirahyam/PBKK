@@ -1,5 +1,6 @@
 const dialog=document.querySelector('#confirmBox')
 const messages={
+  categoryDelete:'Hapus kategori ini dari grup? Tindakan ini permanen.',
   remove:'Anggota kehilangan akses grup. Riwayat transaksi tetap disimpan.',
   delete:'Transaksi dan semua bagiannya akan dihapus permanen.',
   rotate:'Kode dan tautan lama tidak bisa dipakai lagi.',

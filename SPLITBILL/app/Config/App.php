@@ -200,4 +200,14 @@ class App extends BaseConfig
      * @see http://www.w3.org/TR/CSP/
      */
     public bool $CSPEnabled = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+        if (defined('SPLITBILL_ORIGIN')) {
+            $this->baseURL = SPLITBILL_ORIGIN;
+            $this->indexPage = '';
+            $this->appTimezone = 'Asia/Jakarta';
+        }
+    }
 }

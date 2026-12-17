@@ -125,4 +125,13 @@ class Session extends BaseConfig
      * seconds.
      */
     public int $lockMaxRetries = 300;
+
+    public function __construct()
+    {
+        parent::__construct();
+        if (defined('SPLITBILL_ORIGIN')) {
+            $this->driver = \CodeIgniter\Session\Handlers\DatabaseHandler::class;
+            $this->savePath = 'splitbill_sessions';
+        }
+    }
 }

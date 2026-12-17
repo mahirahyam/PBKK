@@ -21,6 +21,7 @@ class Demo extends \CodeIgniter\Database\Seeder
                 $owner = $uid;
                 $this->db->table('expense_groups')->insert(['name'=>'Liburan ke Malang','invite_code'=>strtoupper(bin2hex(random_bytes(6))),'created_by'=>$uid]);
                 $gid = $this->db->insertID();
+                ExpenseGroup::seedCategories($this->db,$gid);
             }
             $this->db->table('group_members')->insert(['group_id'=>$gid,'user_id'=>$uid,'role'=>$uid===$owner?'admin':'user']);
             $ids[] = $this->db->insertID();

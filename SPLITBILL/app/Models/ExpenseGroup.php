@@ -6,7 +6,7 @@ use DomainException;
 
 class ExpenseGroup extends \CodeIgniter\Model
 {
-    use Sharing;
+    use Sharing, Categories;
     protected $table = 'expense_groups';
     public array $members = [];
     public array $roles;
@@ -51,6 +51,10 @@ class ExpenseGroup extends \CodeIgniter\Model
         }
         if (in_array($action,['submit','net','verify','cancel','reject'],true)) {
             $this->payment($action,$id,$data);
+            return;
+        }
+        if (in_array($action,['categoryCreate','categoryUpdate','categoryDelete'],true)) {
+            $this->changeCategory($action,$id,$data);
             return;
         }
         $field = static function ($key) use ($data) {
@@ -119,8 +123,8 @@ class ExpenseGroup extends \CodeIgniter\Model
         $this->logEvent(($id?'mengubah ':'mencatat ').$field('title').' · Rp'.number_format($amount,0,',','.'));
         $cat = $field('category');
         $category = $this->scoped('expense_categories')->where('name',$cat)->get()->getRowArray();
-        if (!$category) $this->db->table('expense_categories')->insert($base+['name'=>$cat]);
-        $values = ['mode'=>$data['mode']??'equal','breakdown'=>json_encode($valuesByUser,JSON_THROW_ON_ERROR),'category_id'=>$category['id'] ?? $this->db->insertID(),'title'=>$field('title'),'amount'=>$amount,
+        if (!$category) throw new DomainException('Pilih kategori yang tersedia di grup ini.');
+        $values = ['mode'=>$data['mode']??'equal','breakdown'=>json_encode($valuesByUser,JSON_THROW_ON_ERROR),'category_id'=>$category['id'],'title'=>$field('title'),'amount'=>$amount,
             'paid_by'=>$member($field('member')),'expense_date'=>$date(),'created_by'=>$row['created_by'] ?? $this->me];
         if ($id) $target->update($values);
         else {
@@ -135,7 +139,7 @@ class ExpenseGroup extends \CodeIgniter\Model
 
     public function overview(array $filter, bool $report): array
     {
-        $query = $this->db->table('expenses e')->select('e.*, c.name category')
+        $query = $this->db->table('expenses e')->select('e.*, c.name category, c.icon, c.color')
             ->join('expense_categories c','c.id=e.category_id')->where('e.group_id',$this->group);
         foreach (['from'=>'e.expense_date >=','to'=>'e.expense_date <=','category'=>'c.name','payer'=>'e.paid_by'] as $key=>$column) {
             if (!empty($filter[$key])) $query->where($column,(string)$filter[$key]);
@@ -180,7 +184,7 @@ class ExpenseGroup extends \CodeIgniter\Model
             }
         }
         $total = array_sum($chart);
-        $categories = array_column($this->scoped('expense_categories')->get()->getResultArray(),'name');
+        $categories = array_column($this->scoped('expense_categories')->orderBy('name')->get()->getResultArray(),'name');
         return compact('pairs','payments','balances','monthly','expenses','shares','locked','chart','total','debt','credit','pending','outstanding','categories');
     }
 }

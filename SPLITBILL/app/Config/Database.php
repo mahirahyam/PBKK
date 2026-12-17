@@ -169,6 +169,24 @@ class Database extends Config
     {
         parent::__construct();
 
+        if (defined('SPLITBILL_ORIGIN') || (PHP_SAPI === 'cli' && getenv('SPLITBILL_MIGRATE') === '1')) {
+            $url = parse_url(trim((string) getenv('DATABASE_URL')));
+            if (!isset($url['host'], $url['user'], $url['pass'], $url['path'])
+                || $url['scheme'] !== 'mysql' || trim($url['path'], '/') === '') {
+                throw new \RuntimeException('Invalid cloud database configuration.');
+            }
+            $this->default = array_replace($this->default, [
+                'hostname' => $url['host'],
+                'port' => $url['port'] ?? 3306,
+                'username' => rawurldecode($url['user']),
+                'password' => rawurldecode($url['pass']),
+                'database' => rawurldecode(trim($url['path'], '/')),
+                'DBDriver' => 'MySQLi',
+                'DBDebug' => false,
+                'encrypt' => ['ssl_verify' => true, 'ssl_cipher' => 'DEFAULT'],
+            ]);
+        }
+
         // Ensure that we always set the database group to 'tests' if
         // we are currently running an automated test suite, so that
         // we don't overwrite live data on accident.

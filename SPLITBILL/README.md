@@ -1,5 +1,7 @@
 # SPLITBILL – Smart Expense Sharing
 
+[**Buka SPLITBILL di Vercel**](https://splitbill-mahirah.vercel.app/) ? Daftar akun baru untuk mulai menggunakan aplikasi. Akun demo lokal tidak tersedia di situs publik.
+
 > Final Project Pemrograman Berbasis Kerangka Kerja (PBKK)
 
 **Nama:** Mahirah Yasmin Aulia Mawahib
@@ -29,6 +31,8 @@ Aplikasi ini juga menyediakan fitur pemantauan status pembayaran, riwayat transa
 | Fitur | Admin | User |
 |---|---|---|
 | Dashboard, riwayat, dan tambah transaksi | Ya | Ya |
+| Lihat dan cari kategori | Ya | Ya |
+| Tambah, edit, dan hapus kategori | Ya | Tidak |
 | Ubah nama grup, kelola kode, dan tambah atau keluarkan anggota | Ya | Tidak |
 | Edit atau hapus transaksi sebelum ada konfirmasi | Semua transaksi grup | Transaksi yang dibuat sendiri |
 | Ajukan konfirmasi pembayaran | Tagihan sendiri | Tagihan sendiri |
@@ -123,7 +127,77 @@ Pada database kosong, jalankan `php spark db:seed Demo` dari terminal kedua. See
 
 Kata sandi akun dari seeder adalah `SplitbillDemo!26`. Seeder tidak mengubah akun atau kata sandi yang sudah ada. 
 
-## Pengujian
+## CRUD kategori pengeluaran
+
+Buka **Kategori** untuk mencari kategori dalam grup aktif. Setiap baris menampilkan ikon, warna, jumlah transaksi, dan total pengeluaran. Pilih **Lihat transaksi** untuk membuka riwayat sesuai kategori.
+
+1. Admin mengisi nama, ikon dan warna, kemudian memilih **Tambah kategori**.
+2. Pilih **Edit** untuk memperbarui kategori. Perubahan berlaku pada transaksi dan laporan yang merujuk ID kategori tersebut.
+3. Pilih **Hapus** lalu konfirmasi untuk menghapus kategori tanpa transaksi. Server menolak penghapusan kategori yang masih digunakan.
+4. User dapat membaca daftar dan memilih kategori di formulir transaksi. Pengelolaan kategori hanya tersedia untuk Admin grup aktif.
+
+Nama harus unik dalam satu grup. Grup baru memperoleh lima kategori awal. Migrasi mempertahankan kategori lama dan menambahkan Umum jika grup belum memiliki kategori.
+
+## Hasil pengujian Final Project
+
+Pengujian pada 16 Desember 2026 menggunakan Chromium melalui Playwright dan MariaDB terpisah dari data utama. Gambar menggunakan akun demo grup Liburan ke Malang. Tes HTTP menggunakan akun dan transaksi tersendiri.
+
+| Ketentuan | Skenario dan hasil | Status |
+| --- | --- | --- |
+| Authentication | Ayu dan Dina berhasil login dan logout. Saat kata sandi salah, aplikasi menolak login. | Lulus |
+| CRUD minimal dua modul | Transaksi dan kategori berhasil ditambah, dibaca, diubah, dan dihapus. Rincian pengujian tersedia di bawah. | Lulus |
+| Multi Role | Admin dapat mengelola kategori. Server menolak upaya User untuk menambah, mengubah, atau menghapus kategori serta perubahan kategori lintas grup. | Lulus |
+| Laporan PDF | Filter Transportasi menghasilkan PDF berisi Tiket kereta dan total Rp225.000. Tes terpisah memeriksa nominal Admin dan User. | Lulus |
+| Dashboard | Tiga transaksi Rp100.000, Rp225.000 dan Rp87.000 menghasilkan total Rp412.000. | Lulus |
+| Pencarian dan filter | Pencarian kereta dengan kategori Transportasi menampilkan satu transaksi. Pencarian kategori Rekreasi tidak menampilkan Utilitas. | Lulus |
+| Responsif | Desktop diuji pada 1366 × 920. Delapan halaman utama pada 390 × 844 tidak melebihi lebar layar. | Lulus |
+| Validasi input | Nama kategori duplikat, kategori yang tidak terdaftar, dan jumlah bagian yang berbeda dari total transaksi ditolak. | Lulus |
+
+### Pengujian dua modul CRUD
+
+| Operasi | Transaksi | Kategori |
+| --- | --- | --- |
+| Create | Menambah transaksi Air sebesar Rp100.001. | Menambah Rekreasi dengan ikon dan warna. |
+| Read | Total dua transaksi menjadi Rp200.002. | Rekreasi muncul di daftar dan hasil pencarian. |
+| Update | Nominal Air diubah menjadi Rp500. Total menjadi Rp100.501. | Rekreasi berubah menjadi Wisata. |
+| Delete | Air dihapus dan total kembali ke Rp100.001. | Wisata dihapus setelah konfirmasi. Penghapusan Utilitas yang terhubung ke transaksi Listrik ditolak. |
+
+### Pengujian navigasi responsif
+
+Pada desktop dengan lebar minimal 992 piksel, latar sidebar membentang hingga akhir halaman. Logo tetap terlihat saat daftar menu digulir. Pada layar yang lebih sempit, navigasi berada di bawah layar.
+
+| Ukuran layar | Hasil pemeriksaan |
+| --- | --- |
+| 1366 × 920 | Warna sidebar mencapai tepi bawah pada delapan tangkapan layar penuh, termasuk dashboard setinggi 1217 piksel dan riwayat transaksi setinggi 1238 piksel. |
+| 1024 × 480 | Setelah halaman dan daftar menu digulir, tautan Profil terlihat sepenuhnya. |
+| 390 × 844 | Delapan halaman utama tetap muat tanpa gulir horizontal. |
+
+### Dokumentasi layar
+
+| Kategori baru | Setelah nama diubah |
+| --- | --- |
+| ![Rekreasi masuk ke daftar](docs/pengujian/tambah.png) | ![Kategori diubah menjadi Wisata](docs/pengujian/ubah.png) |
+
+| Validasi duplikat | Setelah penghapusan |
+| --- | --- |
+| ![Nama wisata sudah digunakan](docs/pengujian/validasi.png) | ![Daftar kembali berisi lima kategori](docs/pengujian/hapus.png) |
+
+| Autentikasi | Hak akses User |
+| --- | --- |
+| ![Form login](docs/pengujian/login.png) | ![Daftar kategori Dina tanpa tombol pengelolaan](docs/pengujian/user.png) |
+
+| Pencarian transaksi | Laporan terfilter |
+| --- | --- |
+| ![Hasil pencarian kereta](docs/pengujian/filter.png) | ![Laporan Transportasi](docs/pengujian/laporan.png) |
+
+[Unduh contoh PDF Transportasi](docs/pengujian/laporan.pdf)
+
+| Dashboard desktop | Dashboard ponsel |
+| --- | --- |
+| ![Dashboard Ayu](docs/pengujian/dashboard.png) | <img src="docs/pengujian/mobile.png" width="210" alt="Dashboard Dina pada layar 390 piksel"> |
+
+### Menjalankan ulang pengujian
+
 
 Tes HTTP membuat akun serta transaksi di database terpisah. Buat `splitbill_test` dengan karakter set utf8mb4. Gunakan Node.js 22+ dan jalankan perintah berikut di folder proyek.
 
@@ -132,8 +206,18 @@ php tests/local.php migrate
 php -d "upload_tmp_dir=$env:TEMP" -S localhost:8096 -t public tests/local.php
 ```
 
-Di terminal kedua jalankan `node tests/smoke.mjs`. Tes meliputi registrasi, login, undangan, penambahan anggota berdasarkan email, akses antargrup, CRUD transaksi, pembagian nominal, konfirmasi dan verifikasi pembayaran, filter, laporan pribadi dan grup, serta respons PDF. Tes juga memeriksa penolakan, pembatalan, akses verifikasi, pelunasan dua arah, pembagian khusus, perpindahan Admin dan aktivitas. Setiap pengujian menambah data di database uji.
+Di terminal kedua jalankan `node tests/smoke.mjs`. Tes meliputi registrasi, login, undangan, penambahan anggota berdasarkan email, akses antargrup, CRUD transaksi dan kategori, pembagian nominal, konfirmasi dan verifikasi pembayaran, filter, laporan pribadi dan grup, serta isi PDF. Tes juga memeriksa penolakan, pembatalan, akses verifikasi, pelunasan dua arah, pembagian khusus, perpindahan Admin dan aktivitas. Setiap pengujian menambah data di database uji.
 
 ## Migrasi instalasi lama
 
 Cadangkan database sebelum menjalankan migrasi Sharing. Migrasi menyalin pembayaran lama dari tabel settlements ke payments. Tabel lama dipertahankan untuk kompatibilitas. Untuk kembali ke versi sebelumnya, pulihkan cadangan database dan kode yang sesuai. Gunakan akun demo hanya untuk pengembangan lokal.
+
+## Deployment Vercel
+
+Runtime PHP komunitas menjalankan `api/index.php`. Gunakan folder SPLITBILL sebagai root proyek. Server memakai sesi MySQL dan penyimpanan sementara untuk cache serta log. Deployment membutuhkan database MySQL online yang mendukung TLS, transaksi dan fungsi GET_LOCK serta RELEASE_LOCK.
+
+1. Siapkan database khusus yang kosong. Jika memakai TiDB Cloud Starter, pilih opsi MySQL-compatible dan paket Free. Gunakan string koneksi MySQL dengan nama database, misalnya test. Pastikan karakter khusus pada username dan kata sandi sudah di-URL-encode.
+2. Di folder SPLITBILL buat file lokal `.env.cloud` berisi `DATABASE_URL="mysql://USER:PASSWORD@HOST:4000/test"` dengan kredensial sebenarnya. File ini dikecualikan dari Git dan paket Vercel.
+3. Jalankan `npx.cmd --yes vercel@69.2.0 login` menggunakan akun Vercel yang dituju. Untuk deployment pertama di Windows, jalankan `powershell -ExecutionPolicy Bypass -File .\deploy-vercel.ps1`. Skrip menghubungkan proyek, menjalankan migrasi, memasang DATABASE_URL sebagai secret produksi dan meminta deployment. Data lokal serta akun demo tidak disalin.
+4. Untuk deployment berikutnya tanpa perubahan skema, jalankan `npx.cmd --yes vercel@69.2.0 deploy --prod --verify` di proyek yang sudah terhubung. Jika memakai domain sendiri, atur SPLITBILL_HOST ke nama domain tanpa awalan https:// sebelum deploy.
+5. Setelah deployment, uji registrasi, login, simpan transaksi dan unduh laporan di URL produksi.

@@ -4,7 +4,7 @@ $members = $ledger->members ?? [];
 $admin = $ledger->admin ?? false;
 $gid = $group['id'] ?? 0;
 $form = static function($action,$id=0,$module='') use ($page,$gid) {
-    $back = in_array($action,['submit','verify','rename','rotate','add','remove','theme','transfer','restore','archive','leave','cancel','net','reject','profile','edit','delete']) ? $page : 'home';
+    $back = in_array($action,['categoryCreate','categoryUpdate','categoryDelete','submit','verify','rename','rotate','add','remove','theme','transfer','restore','archive','leave','cancel','net','reject','profile','edit','delete']) ? $page : 'home';
     echo '<form method="post" enctype="multipart/form-data" action="'.site_url('save').'">'.csrf_field();
     if ($page==='expenses') foreach (['q','from','to','category','payer','p'] as $k) {
         if (isset($_GET[$k]) && is_string($_GET[$k])) echo '<input type="hidden" name="filters['.$k.']" value="'.esc($_GET[$k],'attr').'">';
@@ -15,7 +15,7 @@ $form = static function($action,$id=0,$module='') use ($page,$gid) {
 };
 $button = static function($action,$text,$id=0,$module='') use ($form) {
     $form($action,$id,$module);
-    $warn = in_array($action,['remove','delete','rotate','transfer','leave','archive','verify','cancel']);
+    $warn = in_array($action,['categoryDelete','remove','delete','rotate','transfer','leave','archive','verify','cancel']);
     echo '<button class="btn '.($warn?'danger':'soft').'" '.($warn?'data-confirm="'.$action.'"':'').'>'.esc($text).'</button></form>';
 };
 ?>
@@ -82,6 +82,7 @@ $button = static function($action,$text,$id=0,$module='') use ($form) {
 <?php
 if (!empty($group['archived'])) echo '<div class="alert alert-warning">Grup diarsipkan. Admin dapat mengaktifkannya kembali lewat menu Grup.</div>';
 switch ($page) {
+    case 'kategori': include __DIR__.'/categories.php'; break;
     case 'profil': include __DIR__.'/profile.php'; break;
     case 'aktivitas': include __DIR__.'/activity.php'; break;
     case 'grup': include __DIR__.'/groups.php'; break;

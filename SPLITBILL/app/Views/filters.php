@@ -4,7 +4,7 @@
 <label><?= $label ?><input type="<?= in_array($key,['from','to'])?'date':'text' ?>" name="<?= $key ?>" <?= $key==='category'?'list="cats"':'' ?> value="<?= esc($filter[$key]??'','attr') ?>"></label>
 <?php endforeach ?>
 <datalist id="cats">
-<?php foreach (array_unique(array_merge($categories,['Kebutuhan kos','Makanan','Belanja','Liburan','Kegiatan kelompok','Transportasi'])) as $cat): ?>
+<?php foreach ($categories as $cat): ?>
 <option value="<?= esc($cat,'attr') ?>"></option>
 <?php endforeach ?>
 </datalist>

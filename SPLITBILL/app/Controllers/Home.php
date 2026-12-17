@@ -32,7 +32,7 @@ class Home extends BaseController
         $nav = [
             
             'home'=>'Dashboard', 'expenses'=>'Riwayat transaksi',
-            'bills'=>'Tagihan', 'laporan'=>'Laporan', 'grup'=>'Grup','aktivitas'=>'Aktivitas'.($unread?' ('.$unread.')':''),'profil'=>'Profil',
+            'bills'=>'Tagihan', 'kategori'=>'Kategori', 'laporan'=>'Laporan', 'grup'=>'Grup','aktivitas'=>'Aktivitas'.($unread?' ('.$unread.')':''),'profil'=>'Profil',
         ];
         if (!is_string($page) || !isset($nav[$page])) $page='home';
         $filter = [];
@@ -42,7 +42,10 @@ class Home extends BaseController
                 if (is_string($value) && trim($value) !== '') $filter[$key] = trim($value);
             }
         }
-        return compact('events','user','group','groups','ledger','nav','page','filter')+$ledger->overview($filter,$page==='laporan');
+        $search=$this->request->getGet('q');
+        $search=is_string($search)?trim($search):'';
+        $categoryRows=$page==='kategori'?$ledger->categories($search):[];
+        return compact('categoryRows','search','events','user','group','groups','ledger','nav','page','filter')+$ledger->overview($filter,$page==='laporan');
     }
 
     public function index()
@@ -55,7 +58,11 @@ class Home extends BaseController
         $data = $this->context(true);
         if (!isset($data['ledger'])) return redirect()->to('/');
         $pdf = new \Dompdf\Dompdf();
-        $pdf->loadHtml(view('report',$data),'UTF-8');
+        $html = '<!doctype html><html><head><meta charset="utf-8"><style>'
+            .'body{font:12px Helvetica,sans-serif;color:#20213f}h2,h3{color:#4334aa}th{text-align:left}'
+            .'</style></head><body>'.view('report',$data).'</body></html>';
+        $pdf->setPaper('A4');
+        $pdf->loadHtml($html,'UTF-8');
         $pdf->render();
         return $this->response->download('SPLITBILL-'.date('Y-m-d').'.pdf',$pdf->output());
     }
@@ -124,6 +131,7 @@ class Home extends BaseController
                     if (!$name || mb_strlen($name)>80) throw new DomainException('Nama grup tidak valid.');
                     $db->table('expense_groups')->insert(compact('name')+['invite_code'=>strtoupper(bin2hex(random_bytes(6))),'created_by'=>$uid]);
                     $gid = $db->insertID();
+                    ExpenseGroup::seedCategories($db,$gid);
                 } else {
                     $gid = $db->table('expense_groups')->where('archived',0)->where('invite_code',strtoupper(trim($d['code'])))->get()->getRow('id');
                     if (!$gid) throw new DomainException('Kode undangan tidak ditemukan.');
@@ -153,6 +161,9 @@ class Home extends BaseController
                 'add' => 'Anggota berhasil ditambahkan.',
                 'submit' => 'Pembayaran menunggu verifikasi penerima.',
                 'verify' => 'Pembayaran lunas.',
+                'categoryCreate'=>'Kategori ditambahkan.',
+                'categoryUpdate'=>'Kategori diperbarui.',
+                'categoryDelete'=>'Kategori dihapus.',
                 'delete' => 'Transaksi dihapus.',
                 default => 'Perubahan tersimpan.',
             };

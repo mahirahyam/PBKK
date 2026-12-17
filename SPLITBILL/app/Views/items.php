@@ -15,9 +15,9 @@ $day='';
 <?php foreach (array_slice($expenses,($current-1)*8,8,true) as $id=>$r):
 if ($day!==$r['expense_date']): $day=$r['expense_date']; ?><h3 class="mt-4"><?= $day ?></h3><?php endif ?>
 <?php $details=json_decode($r['breakdown']??'[]',true); ?>
-<article class="transaction">
+<article class="transaction" style="border-left:4px solid <?= esc($r['color'],'attr') ?>;padding-left:14px">
 <div class="line spread">
-<div><b><?= esc($r['title']) ?></b><small><?= esc($r['expense_date'].' · '.$r['category']) ?></small></div>
+<div><b><?= $r['icon']==='Tag'?'':esc($r['icon']) ?> <?= esc($r['title']) ?></b><small><?= esc($r['expense_date'].' · '.$r['category']) ?></small></div>
 <strong><?= $money($r['amount']) ?></strong>
 </div>
 <small>Dibayar oleh <?= esc($members[$r['paid_by']]) ?></small>
@@ -40,7 +40,13 @@ if ($day!==$r['expense_date']): $day=$r['expense_date']; ?><h3 class="mt-4"><?= 
 <label>Nama transaksi<input required name="title" maxlength="80" value="<?= esc($edit['title']??'','attr') ?>" placeholder="Misalnya Makan siang"></label>
 <div class="row gx-3">
 <label class="col-sm-6">Tanggal<input required type="date" name="date" value="<?= $edit['expense_date']??date('Y-m-d') ?>"></label>
-<label class="col-sm-6">Kategori<input required name="category" list="cats" maxlength="80" value="<?= esc($edit['category']??'','attr') ?>" placeholder="Pilih atau ketik"></label>
+<label class="col-sm-6">Kategori<select required name="category">
+<option value="">Pilih kategori</option>
+<?php foreach ($categories as $cat): ?>
+<option <?= ($edit['category']??'')===$cat?'selected':'' ?> value="<?= esc($cat,'attr') ?>"><?= esc($cat) ?></option>
+<?php endforeach ?>
+</select></label>
+<?php if (!$categories): ?><p><?= $admin?'<a href="?page=kategori">Tambah kategori</a>':'Minta Admin menambah kategori.' ?></p><?php endif ?>
 </div>
 <label>Nominal (Rp)<input required name="amount" type="text" inputmode="numeric" maxlength="15" value="<?= $edit['amount']??'' ?>" placeholder="120000"></label>
 <label>Dibayar oleh<select name="member">
